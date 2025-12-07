@@ -1,0 +1,41 @@
+<nav class="bg-transparent text-dark">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+
+      <!-- Mobile menu button -->
+      <label for="menu-toggle" class="sm:hidden cursor-pointer p-2 text-dark hover:text-white hover:bg-gray-600 rounded-md">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </label>
+
+      <!-- Logo -->
+      <div class="flex items-center">
+        <img src="assets/logob.png" alt="log" class="h-15" />
+        <span class="ml-3 font-semibold text-2xl">VGR STUDIO</span>
+      </div>    
+
+      <!-- Desktop Menu -->
+      <div class="hidden sm:flex space-x-4 ml-6">
+        <a routerLink="" [ngClass]="{active: menuOption == 'home'}" (click)="onOption('home')" class="px-3 py-2 rounded-md text-md font-medium text-dark hover:bg-gray-800 hover:text-[#F2C94C]">HOME</a>
+        <a routerLink="about" [ngClass]="{active: menuOption == 'about'}" (click)="onOption('about')" class="px-3 py-2 rounded-md text-md font-medium text-dark hover:bg-gray-800 hover:text-[#F2C94C]">ABOUT</a>
+        <a routerLink="project" [ngClass]="{active: menuOption == 'project'}" (click)="onOption('project')" class="px-3 py-2 rounded-md text-md font-medium text-dark hover:bg-gray-800 hover:text-[#F2C94C]">PROJECTS</a>
+        <a routerLink="contact" [ngClass]="{active: menuOption == 'contact'}" (click)="onOption('contact')" class="px-3 py-2 rounded-md text-md font-medium text-dark hover:bg-gray-800 hover:text-[#F2C94C]">CONTACT</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden checkbox (controla el menú móvil) -->
+  <input type="checkbox" id="menu-toggle" class="peer hidden" />
+  
+  <!-- Mobile Menu -->
+  <div class="sm:hidden max-h-0 peer-checked:max-h-screen overflow-hidden transition-all duration-200 bg-white-800">
+    <div class="px-2 pt-2 pb-3 space-y-1">
+      
+      <a routerLink="" [ngClass]="{active: menuOption == 'home'}" (click)="onOption('home')"  class="block px-3 py-2 rounded-md text-base font-medium text-dark  hover:bg-gray-800 hover:text-[#F2C94C]">HOME</a>
+      <a routerLink="about" [ngClass]="{active: menuOption == 'about'}" (click)="onOption('about')" class="block px-3 py-2 rounded-md text-base font-medium text-dark  hover:bg-gray-800 hover:text-[#F2C94C]">ABOUT</a>
+      <a routerLink="project" [ngClass]="{active: menuOption == 'project'}" (click)="onOption('project')" class="block px-3 py-2 rounded-md text-base font-medium text-dark  hover:bg-gray-800 hover:text-[#F2C94C]">PROJECTS</a>
+      <a routerLink="contact" [ngClass]="{active: menuOption == 'contact'}" (click)="onOption('contact')" class="block px-3 py-2 rounded-md text-base font-medium text-dark  hover:bg-gray-800 hover:text-[#F2C94C]">CONTACT</a>
+    </div>
+  </div>
+</nav>
