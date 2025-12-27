@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Navbar } from "./navbar/navbar";
 
@@ -10,5 +10,17 @@ import { Navbar } from "./navbar/navbar";
   styleUrl: './app.css'
 })
 export class App {
+  private darkMode = signal<boolean>(false);
+  protected readonly darkMode$ = computed(() => this.darkMode());
   protected readonly title = signal('portfolio');
+
+ 
+
+  setDarkMode() {
+  const newValue = !this.darkMode();
+  this.darkMode.set(newValue);
+
+  // activa/desactiva el modo oscuro
+  document.documentElement.classList.toggle('dark', newValue);
+}
 }
