@@ -1,9 +1,10 @@
-<nav class="bg-transparent text-dark">
+
+<nav class="bg-transparent text-dark dark:text-white ">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex h-16 items-center justify-between">
+    <div class="flex h-14 items-center justify-between">
 
       <!-- Mobile menu button -->
-      <label for="menu-toggle" class="sm:hidden cursor-pointer p-2 text-dark hover:text-white hover:bg-gray-600 rounded-md">
+      <label for="menu-toggle" class="sm:hidden cursor-pointer p-2 text-dark  hover:text-white hover:bg-gray-600 rounded-md">
         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
         </svg>
@@ -11,16 +12,79 @@
 
       <!-- Logo -->
       <div class="flex items-center">
-        <img src="assets/logob.png" alt="log" class="h-15" />
+     <img
+  src="assets/logob.png"
+  class="h-15 dark:hidden"
+/>
+
+<img
+  src="assets/logo_dark.png"
+  class="h-15 hidden dark:block"
+/>
+
         <span class="ml-3 font-semibold text-2xl">VGR STUDIO</span>
       </div>    
 
       <!-- Desktop Menu -->
       <div class="hidden sm:flex space-x-4 ml-6">
-        <a routerLink="" [ngClass]="{active: menuOption == 'home'}" (click)="onOption('home')" class="px-3 py-2 rounded-md text-md font-medium text-dark hover:bg-gray-800 hover:text-[#F2C94C]">HOME</a>
-        <a routerLink="about" [ngClass]="{active: menuOption == 'about'}" (click)="onOption('about')" class="px-3 py-2 rounded-md text-md font-medium text-dark hover:bg-gray-800 hover:text-[#F2C94C]">ABOUT</a>
-        <a routerLink="project" [ngClass]="{active: menuOption == 'project'}" (click)="onOption('project')" class="px-3 py-2 rounded-md text-md font-medium text-dark hover:bg-gray-800 hover:text-[#F2C94C]">PROJECTS</a>
-        <a routerLink="contact" [ngClass]="{active: menuOption == 'contact'}" (click)="onOption('contact')" class="px-3 py-2 rounded-md text-md font-medium text-dark hover:bg-gray-800 hover:text-[#F2C94C]">CONTACT</a>
+        <a routerLink="" [ngClass]="{active: menuOption == 'home'}" (click)="onOption('home')" class="px-3 py-2 rounded-md text-md font-medium  hover:bg-gray-800 hover:text-[#F2C94C]  ">HOME</a>
+        <a routerLink="about" [ngClass]="{active: menuOption == 'about'}" (click)="onOption('about')" class="px-3 py-2 rounded-md text-md font-medium  hover:bg-gray-800 hover:text-[#F2C94C] ">ABOUT</a>
+        <a routerLink="project" [ngClass]="{active: menuOption == 'project'}" (click)="onOption('project')" class="px-3 py-2 rounded-md text-md font-medium  hover:bg-gray-800 hover:text-[#F2C94C] ">PROJECTS</a>
+        <a routerLink="contact" [ngClass]="{active: menuOption == 'contact'}" (click)="onOption('contact')" class="px-3 py-2 rounded-md text-md font-medium  hover:bg-gray-800 hover:text-[#F2C94C]  ">CONTACT</a>
+   <button
+  class="rounded-md p-2
+         transition-all duration-300
+         hover:bg-black/10 dark:hover:bg-white/10
+         active:scale-90
+         focus:outline-none focus:ring-2
+         flex items-center justify-center group
+  "
+  (click)="onToggleDarkMode()"
+>
+
+  @if (!darkMode) {
+    <!-- Ícono LUNA -->
+    <svg 
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="w-6 h-6 transition-all duration-300
+             group-hover:stroke-[#F2C94C]
+             group-hover:-rotate-12"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M21.752 15.002A9.718 9.718 0 0112 21.75c-5.385 0-9.75-4.365-9.75-9.75 0-4.26 
+           2.673-7.895 6.498-9.285a.75.75 0 01.977.836A7.5 7.5 0 0012 15
+           a7.5 7.5 0 007.199-10.275.75.75 0 01.836-.977A9.72 9.72 0 0121.75 
+           12a9.67 9.67 0 01-.002 3.002z"
+      />
+    </svg>
+
+  } @else {
+
+    <!-- Ícono SOL -->
+    <svg 
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="w-6 h-6 transition-all duration-300
+             group-hover:stroke-[#F2C94C] 
+             group-hover:rotate-12"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227 1.591-1.591M5.25 12H3m4.227-4.773L5.636 5.636M12 8.25a3.75 3.75 0 110 7.5 3.75 3.75 0 010-7.5z"
+      />
+    </svg>
+
+  }
+
+</button>
+
+
       </div>
     </div>
   </div>
@@ -36,6 +100,61 @@
       <a routerLink="about" [ngClass]="{active: menuOption == 'about'}" (click)="onOption('about')" class="block px-3 py-2 rounded-md text-base font-medium text-dark  hover:bg-gray-800 hover:text-[#F2C94C]">ABOUT</a>
       <a routerLink="project" [ngClass]="{active: menuOption == 'project'}" (click)="onOption('project')" class="block px-3 py-2 rounded-md text-base font-medium text-dark  hover:bg-gray-800 hover:text-[#F2C94C]">PROJECTS</a>
       <a routerLink="contact" [ngClass]="{active: menuOption == 'contact'}" (click)="onOption('contact')" class="block px-3 py-2 rounded-md text-base font-medium text-dark  hover:bg-gray-800 hover:text-[#F2C94C]">CONTACT</a>
+       <button
+  class="rounded-md p-2
+         transition-all duration-300
+         hover:bg-black/10 dark:hover:bg-white/10
+         active:scale-90
+         focus:outline-none focus:ring-2
+         flex items-center justify-center group
+  "
+  (click)="onToggleDarkMode()"
+>
+
+  @if (!darkMode) {
+    <!-- Ícono LUNA -->
+    <svg 
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="w-6 h-6 transition-all duration-300
+             group-hover:stroke-[#F2C94C]
+             group-hover:-rotate-12"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M21.752 15.002A9.718 9.718 0 0112 21.75c-5.385 0-9.75-4.365-9.75-9.75 0-4.26 
+           2.673-7.895 6.498-9.285a.75.75 0 01.977.836A7.5 7.5 0 0012 15
+           a7.5 7.5 0 007.199-10.275.75.75 0 01.836-.977A9.72 9.72 0 0121.75 
+           12a9.67 9.67 0 01-.002 3.002z"
+      />
+    </svg>
+
+  } @else {
+
+    <!-- Ícono SOL -->
+    <svg 
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      class="w-6 h-6 transition-all duration-300
+             group-hover:stroke-[#F2C94C] 
+             group-hover:rotate-12"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227 1.591-1.591M5.25 12H3m4.227-4.773L5.636 5.636M12 8.25a3.75 3.75 0 110 7.5 3.75 3.75 0 010-7.5z"
+      />
+    </svg>
+
+  }
+
+</button>
+
+    
     </div>
   </div>
 </nav>
+   
